@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,15 +10,21 @@
 :root{--bg:#0b1220;--panel:#141d30;--panel2:#1b2640;--text:#f4f7fb;--muted:#c3cde0;--accent:#ffd54a;--accent-text:#1a1400;--line:#3a4a6b}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;font-size:1.125rem;line-height:1.7}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali","Noto Sans Devanagari","Noto Sans Arabic",sans-serif;font-size:1.125rem;line-height:1.7}
 a{color:var(--accent)}
-a:focus-visible,button:focus-visible,audio:focus-visible,summary:focus-visible{outline:4px solid #ffffff;outline-offset:3px;border-radius:6px}
-.skip{position:absolute;left:-999px;top:0;background:var(--accent);color:var(--accent-text);padding:.8rem 1.2rem;font-weight:700;z-index:10}
-.skip:focus{left:0}
+a:focus-visible,button:focus-visible,audio:focus-visible,select:focus-visible{outline:4px solid #ffffff;outline-offset:3px;border-radius:6px}
+.skip{position:absolute;inset-inline-start:-999px;top:0;background:var(--accent);color:var(--accent-text);padding:.8rem 1.2rem;font-weight:700;z-index:10}
+.skip:focus{inset-inline-start:0}
 header.site{border-bottom:1px solid var(--line);background:var(--panel)}
 .wrap{max-width:960px;margin:0 auto;padding:0 1.25rem}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1.5rem}
 nav ul{list-style:none;margin:0;padding:.75rem 0;display:flex;flex-wrap:wrap;gap:.5rem 1.25rem}
 nav a{display:inline-block;padding:.4rem .2rem;font-weight:600}
+.langbox{display:flex;align-items:center;gap:.6rem;padding:.5rem 0}
+.langbox label{font-weight:700}
+.langbox select{font:inherit;font-size:1.05rem;font-weight:700;color:var(--text);background:var(--panel2);border:3px solid var(--accent);border-radius:10px;padding:.5rem .8rem;min-height:48px}
+.langbox select option{color:#000;background:#fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hero{padding:3rem 0 2rem}
 .hero h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.15;margin:0 0 .75rem}
 .tagline{font-size:1.4rem;font-style:italic;color:var(--accent);margin:0 0 1rem}
@@ -29,10 +35,11 @@ h3{font-size:1.3rem;margin:0 0 .5rem}
 .grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.25rem}
 .card p{margin:.4rem 0;color:var(--muted)}
+.disclosure{border-inline-start:6px solid var(--accent);background:var(--panel2)}
 audio{width:100%;margin-top:.75rem}
-ul.clean{margin:0;padding-left:1.3rem}
+ul.clean{margin:0;padding-inline-start:1.3rem}
 ul.clean li{margin:.4rem 0}
-.btn{display:inline-block;padding:.9rem 1.4rem;margin:.4rem .6rem .4rem 0;border-radius:10px;font-weight:800;text-decoration:none;font-size:1.1rem;border:3px solid var(--accent)}
+.btn{display:inline-block;padding:.9rem 1.4rem;margin:.4rem 0;margin-inline-end:.6rem;border-radius:10px;font-weight:800;text-decoration:none;font-size:1.1rem;border:3px solid var(--accent);font-family:inherit;line-height:1.4;cursor:pointer}
 .btn.primary{background:var(--accent);color:var(--accent-text)}
 .btn.secondary{background:transparent;color:var(--accent)}
 .note{color:var(--muted)}
@@ -41,20 +48,31 @@ footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--muted);t
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to main content</a>
+<a class="skip" href="#main" data-i18n="skip">Skip to main content</a>
 
 <header class="site">
-<div class="wrap">
-<nav aria-label="Main navigation">
+<div class="wrap bar">
+<nav aria-label="Main navigation" data-i18n-aria="nav_aria">
 <ul>
-<li><a href="#about">About</a></li>
-<li><a href="#demo">Voice demo</a></li>
-<li><a href="#services">Services</a></li>
-<li><a href="#project">Project</a></li>
-<li><a href="#contact">Contact</a></li>
+<li><a href="#about" data-i18n="nav_about">About</a></li>
+<li><a href="#demo" data-i18n="nav_demo">Voice demo</a></li>
+<li><a href="#services" data-i18n="nav_services">Services</a></li>
+<li><a href="#project" data-i18n="nav_project">Project</a></li>
+<li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
 </ul>
 </nav>
+<div class="langbox">
+<label for="lang">Language / ভাষা / اللغة</label>
+<select id="lang" name="lang">
+<option value="en" lang="en">English</option>
+<option value="bn" lang="bn">বাংলা</option>
+<option value="ar" lang="ar">العربية</option>
+<option value="hi" lang="hi">हिन्दी</option>
+<option value="es" lang="es">Español</option>
+</select>
 </div>
+</div>
+<p id="langstatus" class="sr" role="status" aria-live="polite"></p>
 </header>
 
 <main id="main">
@@ -62,24 +80,22 @@ footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--muted);t
 
 <section class="hero" id="about" aria-labelledby="hero-title" style="border-top:0">
 <h1 id="hero-title">MD Robiul Islam Hawlader</h1>
-<p class="tagline">Every great story starts with a voice. Let mine bring yours to life.</p>
+<p class="tagline" data-i18n="tagline">Every great story starts with a voice. Let mine bring yours to life.</p>
+<p data-i18n="intro">Bengali, English and Arabic voice-over artist, story narrator, Bangla Baul and Bicchedi folk singer, and founder of Blind Talent.</p>
+<p class="badge" data-i18n="badge">Starting Rate: $8 / Hour (New Client Discount)</p>
 <p>
-<span lang="bn">বাংলা, ইংরেজি ও আরবি ভয়েস-ওভার আর্টিস্ট, গল্পের ভয়েস ন্যারেটর, বাংলা বাউল ও বিচ্ছেদী গানের শিল্পী, এবং Blind Talent-এর প্রতিষ্ঠাতা।</span>
-</p>
-<p class="badge">Starting Rate: $8 / Hour (New Client Discount)</p>
-<p>
-<a class="btn primary" href="https://wa.me/8801829911995" aria-label="Message Robiul on WhatsApp">Message on WhatsApp</a>
-<a class="btn secondary" href="#demo">Listen to my voice</a>
+<a class="btn primary" href="https://wa.me/8801829911995" data-i18n="btn_wa" data-i18n-aria="btn_wa_aria" aria-label="Message Robiul on WhatsApp">Message on WhatsApp</a>
+<a class="btn secondary" href="#demo" data-i18n="btn_listen">Listen to my voice</a>
 </p>
 </section>
 
 <section id="demo" aria-labelledby="demo-title">
-<h2 id="demo-title">Voice demo and work samples</h2>
+<h2 id="demo-title" data-i18n="demo_title">Voice demo and work samples</h2>
 
 <article class="card" aria-labelledby="main-demo">
-<h3 id="main-demo">Main voice demo</h3>
-<p>A short sample of my voice. Press play on the player below.</p>
-<audio controls preload="metadata" aria-label="Main voice demo by MD Robiul Islam Hawlader">
+<h3 id="main-demo" data-i18n="md_title">Main voice demo</h3>
+<p data-i18n="md_text">A short sample of my voice. Press play on the player below.</p>
+<audio controls preload="metadata" data-i18n-aria="md_aria" aria-label="Main voice demo by MD Robiul Islam Hawlader">
 <source src="audio/Robiul_Islam_Voice_Demo_Trimmed_Clean.mp3" type="audio/mpeg">
 Your browser does not support audio playback.
 <a href="audio/Robiul_Islam_Voice_Demo_Trimmed_Clean.mp3">Download the voice demo</a>.
@@ -88,56 +104,62 @@ Your browser does not support audio playback.
 
 <div class="grid" style="margin-top:1rem">
 <article class="card" aria-labelledby="story-title">
-<h3 id="story-title">Story and drama voice-over</h3>
-<p>Narration for stories and audio drama, with feeling and clear pacing.</p>
-<p>Featured: <span lang="bn">ছায়াবৃত্ত</span> and <span lang="bn">রোদের আলো</span>.</p>
-<p class="note">More story samples will be added here.</p>
+<h3 id="story-title" data-i18n="story_title">Story and drama voice-over</h3>
+<p data-i18n="story_text">Narration for stories and audio drama, with feeling and clear pacing.</p>
+<p data-i18n="story_feat">Featured: <span lang="bn">ছায়াবৃত্ত</span> and <span lang="bn">রোদের আলো</span>.</p>
+<p class="note" data-i18n="story_note">More story samples will be added here.</p>
 </article>
 
 <article class="card" aria-labelledby="baul-title">
-<h3 id="baul-title">Baul and Bicchedi folk vocals</h3>
-<p>Bangla Baul and Bicchedi folk songs, sung in my own voice.</p>
+<h3 id="baul-title" data-i18n="baul_title">Baul and Bicchedi folk vocals</h3>
+<p data-i18n="baul_text">Bangla Baul and Bicchedi folk songs, sung in my own voice.</p>
 <div id="baul-tracks">
-<p class="note">New tracks are being prepared and will appear here.</p>
+<p class="note" data-i18n="baul_note">New tracks are being prepared and will appear here.</p>
 </div>
 </article>
 
 <article class="card" aria-labelledby="custom-title">
-<h3 id="custom-title">Custom voice requests</h3>
-<p>Need a voice for a script, a story or a song in Bengali, English or Arabic? Tell me what you need and I will send a sample.</p>
-<p><a class="btn secondary" href="https://wa.me/8801829911995?text=Hello%2C%20I%20would%20like%20a%20custom%20voice%20demo.">Request a custom demo</a></p>
+<h3 id="custom-title" data-i18n="custom_title">Custom voice requests</h3>
+<p data-i18n="custom_text">Need a voice for a script, a story or a song in Bengali, English or Arabic? Tell me what you need and I will send a sample.</p>
+<p><a class="btn secondary" href="https://wa.me/8801829911995?text=Hello%2C%20I%20would%20like%20a%20custom%20voice%20demo." data-i18n="custom_btn">Request a custom demo</a></p>
 </article>
 </div>
 </section>
 
 <section id="services" aria-labelledby="services-title">
-<h2 id="services-title">Services</h2>
+<h2 id="services-title" data-i18n="services_title">Services</h2>
 <ul class="clean">
-<li>Bengali Voice-Over</li>
-<li>English Voice-Over</li>
-<li>Arabic Narration &amp; Audio</li>
-<li>Storytelling / Drama Narration</li>
-<li>Bangla Baul &amp; Bicchedi Folk Singing</li>
+<li data-i18n="s1">Bengali Voice-Over</li>
+<li data-i18n="s2">English Voice-Over</li>
+<li data-i18n="s3">Arabic Narration &amp; Audio</li>
+<li data-i18n="s4">Storytelling / Drama Narration</li>
+<li data-i18n="s5">Bangla Baul &amp; Bicchedi Folk Singing</li>
 </ul>
 </section>
 
 <section id="project" aria-labelledby="project-title">
-<h2 id="project-title">Project</h2>
+<h2 id="project-title" data-i18n="project_title">Project</h2>
 <article class="card" aria-labelledby="lom-title">
 <h3 id="lom-title">Light of Mind (Blind Talent / SonicMind)</h3>
-<p>Light of Mind is a free Bengali audio game and assistive app made for blind and visually impaired people. It can be used completely by listening and with a screen reader.</p>
-<p><a class="btn secondary" href="https://robiultalent-bot.github.io/lightofmind-official/">Visit the Light of Mind website</a></p>
+<p data-i18n="lom_text">Light of Mind is a free Bengali audio game and assistive app made for blind and visually impaired people. It can be used completely by listening and with a screen reader.</p>
+<p><a class="btn secondary" href="https://robiultalent-bot.github.io/lightofmind-official/" data-i18n="lom_btn">Visit the Light of Mind website</a></p>
 </article>
 </section>
 
 <section id="contact" aria-labelledby="contact-title">
-<h2 id="contact-title">Contact</h2>
-<p>For voice-over work, story narration or a custom song, send me a message. I usually reply within a day.</p>
-<p>
-<a class="btn primary" href="https://wa.me/8801829911995?text=Hello%2C%20I%20found%20your%20portfolio." aria-label="Chat with Robiul on WhatsApp">Chat on WhatsApp</a>
-<a class="btn secondary" href="mailto:mdrobiulislamhawlader0@gmail.com?subject=Voice%20work%20enquiry" aria-label="Send an email to mdrobiulislamhawlader0 at gmail dot com">Send an email</a>
+<h2 id="contact-title" data-i18n="contact_title">Contact</h2>
+<p data-i18n="contact_text">For voice-over work, story narration or a custom song, send me a message. I usually reply within a day.</p>
+
+<div class="card disclosure" role="note" aria-labelledby="disc-title">
+<h3 id="disc-title" data-i18n="disc_title">Language of contact</h3>
+<p data-i18n="disc_text">I can speak directly in Bengali on WhatsApp or by phone call. In any other language, such as English, please contact me by text message only.</p>
+</div>
+
+<p style="margin-top:1rem">
+<a class="btn primary" href="https://wa.me/8801829911995?text=Hello%2C%20I%20found%20your%20portfolio." data-i18n="btn_wa2" data-i18n-aria="btn_wa2_aria" aria-label="Chat with Robiul on WhatsApp">Chat on WhatsApp</a>
+<button type="button" class="btn secondary" id="mailbtn" data-i18n="btn_mail" data-i18n-aria="btn_mail_aria" aria-label="Send an email to Robiul">Send an email</button>
 </p>
-<p class="note">Email: <a href="mailto:mdrobiulislamhawlader0@gmail.com">mdrobiulislamhawlader0@gmail.com</a></p>
+<p class="note" data-i18n="mail_note">The email button opens your email app with a ready message. The address is kept private on this page.</p>
 </section>
 
 </div>
@@ -149,5 +171,145 @@ Your browser does not support audio playback.
 <p>Blind Talent</p>
 </div>
 </footer>
+
+<script>
+(function(){
+var T={
+en:{
+title:"MD Robiul Islam Hawlader | Voice-Over Artist, Narrator & Baul Singer",
+skip:"Skip to main content",nav_aria:"Main navigation",
+nav_about:"About",nav_demo:"Voice demo",nav_services:"Services",nav_project:"Project",nav_contact:"Contact",
+tagline:"Every great story starts with a voice. Let mine bring yours to life.",
+intro:"Bengali, English and Arabic voice-over artist, story narrator, Bangla Baul and Bicchedi folk singer, and founder of Blind Talent.",
+badge:"Starting Rate: $8 / Hour (New Client Discount)",
+btn_wa:"Message on WhatsApp",btn_wa_aria:"Message Robiul on WhatsApp",btn_listen:"Listen to my voice",
+demo_title:"Voice demo and work samples",md_title:"Main voice demo",md_text:"A short sample of my voice. Press play on the player below.",md_aria:"Main voice demo by MD Robiul Islam Hawlader",
+story_title:"Story and drama voice-over",story_text:"Narration for stories and audio drama, with feeling and clear pacing.",
+story_feat:'Featured: <span lang="bn">ছায়াবৃত্ত</span> and <span lang="bn">রোদের আলো</span>.',story_note:"More story samples will be added here.",
+baul_title:"Baul and Bicchedi folk vocals",baul_text:"Bangla Baul and Bicchedi folk songs, sung in my own voice.",baul_note:"New tracks are being prepared and will appear here.",
+custom_title:"Custom voice requests",custom_text:"Need a voice for a script, a story or a song in Bengali, English or Arabic? Tell me what you need and I will send a sample.",custom_btn:"Request a custom demo",
+services_title:"Services",s1:"Bengali Voice-Over",s2:"English Voice-Over",s3:"Arabic Narration & Audio",s4:"Storytelling / Drama Narration",s5:"Bangla Baul & Bicchedi Folk Singing",
+project_title:"Project",lom_text:"Light of Mind is a free Bengali audio game and assistive app made for blind and visually impaired people. It can be used completely by listening and with a screen reader.",lom_btn:"Visit the Light of Mind website",
+contact_title:"Contact",contact_text:"For voice-over work, story narration or a custom song, send me a message. I usually reply within a day.",
+disc_title:"Language of contact",disc_text:"I can speak directly in Bengali on WhatsApp or by phone call. In any other language, such as English, please contact me by text message only.",
+btn_wa2:"Chat on WhatsApp",btn_wa2_aria:"Chat with Robiul on WhatsApp",btn_mail:"Send an email",btn_mail_aria:"Send an email to Robiul",
+mail_note:"The email button opens your email app with a ready message. The address is kept private on this page.",
+mail_subject:"Voice work enquiry",done:"Language changed to English"
+},
+bn:{
+title:"এমডি রবিউল ইসলাম হাওলাদার | ভয়েস-ওভার আর্টিস্ট, ন্যারেটর ও বাউল শিল্পী",
+skip:"মূল অংশে যান",nav_aria:"প্রধান মেনু",
+nav_about:"পরিচিতি",nav_demo:"ভয়েস ডেমো",nav_services:"সেবা",nav_project:"প্রজেক্ট",nav_contact:"যোগাযোগ",
+tagline:"প্রতিটি মহৎ গল্প শুরু হয় একটি কণ্ঠ দিয়ে। আমার কণ্ঠে প্রাণ পাক আপনার গল্প।",
+intro:"বাংলা, ইংরেজি ও আরবি ভয়েস-ওভার আর্টিস্ট, গল্পের ভয়েস ন্যারেটর, বাংলা বাউল ও বিচ্ছেদী গানের শিল্পী, এবং Blind Talent-এর প্রতিষ্ঠাতা।",
+badge:"শুরুর রেট: ঘণ্টায় $৮ (নতুন ক্লায়েন্টের জন্য ছাড়)",
+btn_wa:"হোয়াটসঅ্যাপে মেসেজ করুন",btn_wa_aria:"রবিউলকে হোয়াটসঅ্যাপে মেসেজ করুন",btn_listen:"আমার কণ্ঠ শুনুন",
+demo_title:"ভয়েস ডেমো ও কাজের নমুনা",md_title:"প্রধান ভয়েস ডেমো",md_text:"আমার কণ্ঠের একটি ছোট নমুনা। নিচের প্লেয়ারে প্লে চাপুন।",md_aria:"এমডি রবিউল ইসলাম হাওলাদারের প্রধান ভয়েস ডেমো",
+story_title:"গল্প ও নাটকের ভয়েস-ওভার",story_text:"গল্প ও অডিও নাটকের পাঠ, অনুভূতি ও স্পষ্ট উচ্চারণে।",
+story_feat:'উল্লেখযোগ্য: <span lang="bn">ছায়াবৃত্ত</span> ও <span lang="bn">রোদের আলো</span>।',story_note:"আরও গল্পের নমুনা এখানে যোগ হবে।",
+baul_title:"বাউল ও বিচ্ছেদী গান",baul_text:"বাংলা বাউল ও বিচ্ছেদী লোকগান, আমার নিজের কণ্ঠে।",baul_note:"নতুন গান তৈরি হচ্ছে, শিগগিরই এখানে আসবে।",
+custom_title:"নিজের পছন্দমতো ভয়েসের অনুরোধ",custom_text:"স্ক্রিপ্ট, গল্প বা গানের জন্য বাংলা, ইংরেজি বা আরবি কণ্ঠ দরকার? কী চান জানান, আমি একটি নমুনা পাঠাব।",custom_btn:"পছন্দমতো ডেমো চান",
+services_title:"সেবা",s1:"বাংলা ভয়েস-ওভার",s2:"ইংরেজি ভয়েস-ওভার",s3:"আরবি পাঠ ও অডিও",s4:"গল্প বলা / নাটকের পাঠ",s5:"বাংলা বাউল ও বিচ্ছেদী লোকগান",
+project_title:"প্রজেক্ট",lom_text:"মনের আলো (Light of Mind) অন্ধ ও দৃষ্টি প্রতিবন্ধী মানুষের জন্য তৈরি একটি বিনামূল্যের বাংলা অডিও গেম ও সহায়ক অ্যাপ। শুধু শুনে এবং স্ক্রিন রিডার দিয়ে পুরোপুরি ব্যবহার করা যায়।",lom_btn:"মনের আলো ওয়েবসাইট দেখুন",
+contact_title:"যোগাযোগ",contact_text:"ভয়েস-ওভার, গল্পের পাঠ বা নিজের পছন্দের গানের জন্য আমাকে মেসেজ করুন। সাধারণত একদিনের মধ্যে উত্তর দিই।",
+disc_title:"যোগাযোগের ভাষা",disc_text:"আমি হোয়াটসঅ্যাপ বা ফোন কলে বাংলায় সরাসরি কথা বলতে পারি। অন্য যেকোনো ভাষায় (যেমন ইংরেজি) যোগাযোগ শুধু টেক্সট মেসেজের মাধ্যমে করুন।",
+btn_wa2:"হোয়াটসঅ্যাপে চ্যাট করুন",btn_wa2_aria:"রবিউলের সাথে হোয়াটসঅ্যাপে চ্যাট করুন",btn_mail:"ইমেইল পাঠান",btn_mail_aria:"রবিউলকে ইমেইল পাঠান",
+mail_note:"ইমেইল বাটন চাপলে আপনার ইমেইল অ্যাপ তৈরি মেসেজসহ খুলবে। ঠিকানাটি এই পেজে গোপন রাখা হয়েছে।",
+mail_subject:"ভয়েস কাজের বিষয়ে জানতে চাই",done:"ভাষা বাংলা করা হয়েছে"
+},
+ar:{
+title:"محمد روبيول إسلام هاولادر | معلّق صوتي وراوٍ ومغنٍّ شعبي",
+skip:"انتقل إلى المحتوى الرئيسي",nav_aria:"القائمة الرئيسية",
+nav_about:"نبذة",nav_demo:"عيّنة صوتية",nav_services:"الخدمات",nav_project:"المشروع",nav_contact:"التواصل",
+tagline:"كل قصة عظيمة تبدأ بصوت. دع صوتي يمنح قصتك الحياة.",
+intro:"معلّق صوتي بالبنغالية والإنجليزية والعربية، وراوي قصص، ومغنٍّ للأغاني الشعبية البنغالية (باول وبيتشيدي)، ومؤسس Blind Talent.",
+badge:"السعر الابتدائي: 8 دولارات / الساعة (خصم للعملاء الجدد)",
+btn_wa:"راسلني على واتساب",btn_wa_aria:"راسل روبيول على واتساب",btn_listen:"استمع إلى صوتي",
+demo_title:"عيّنات صوتية ونماذج من أعمالي",md_title:"العيّنة الصوتية الرئيسية",md_text:"عيّنة قصيرة من صوتي. اضغط تشغيل في المشغّل أدناه.",md_aria:"العيّنة الصوتية الرئيسية لمحمد روبيول إسلام هاولادر",
+story_title:"التعليق الصوتي للقصص والدراما",story_text:"سرد للقصص والدراما الصوتية بإحساس وإيقاع واضح.",
+story_feat:'من الأعمال: <span lang="bn">ছায়াবৃত্ত</span> و<span lang="bn">রোদের আলো</span>.',story_note:"ستُضاف عيّنات قصصية أخرى هنا.",
+baul_title:"الغناء الشعبي (باول وبيتشيدي)",baul_text:"أغانٍ شعبية بنغالية من نوع باول وبيتشيدي بصوتي.",baul_note:"يجري إعداد مقاطع جديدة وستظهر هنا.",
+custom_title:"طلبات صوتية مخصّصة",custom_text:"هل تحتاج صوتًا لنص أو قصة أو أغنية بالبنغالية أو الإنجليزية أو العربية؟ أخبرني بما تحتاج وسأرسل لك عيّنة.",custom_btn:"اطلب عيّنة مخصّصة",
+services_title:"الخدمات",s1:"تعليق صوتي بالبنغالية",s2:"تعليق صوتي بالإنجليزية",s3:"سرد وتسجيل صوتي بالعربية",s4:"رواية القصص / سرد الدراما",s5:"غناء باول وبيتشيدي البنغالي الشعبي",
+project_title:"المشروع",lom_text:"«نور العقل» (Light of Mind) لعبة صوتية وتطبيق مساعد مجاني باللغة البنغالية للمكفوفين وضعاف البصر. يمكن استخدامه بالكامل بالاستماع وبقارئ الشاشة.",lom_btn:"زيارة موقع Light of Mind",
+contact_title:"التواصل",contact_text:"للتعليق الصوتي أو سرد القصص أو أغنية مخصّصة، راسلني. عادةً أرد خلال يوم.",
+disc_title:"لغة التواصل",disc_text:"يمكنني التحدث مباشرة بالبنغالية عبر واتساب أو المكالمة الهاتفية. بأي لغة أخرى، مثل الإنجليزية، يرجى التواصل معي برسائل نصية فقط.",
+btn_wa2:"تحدث معي على واتساب",btn_wa2_aria:"تحدث مع روبيول على واتساب",btn_mail:"أرسل بريدًا إلكترونيًا",btn_mail_aria:"أرسل بريدًا إلكترونيًا إلى روبيول",
+mail_note:"يفتح زر البريد تطبيق البريد لديك برسالة جاهزة. عنوان البريد مخفي في هذه الصفحة.",
+mail_subject:"استفسار عن عمل صوتي",done:"تم تغيير اللغة إلى العربية"
+},
+hi:{
+title:"एमडी रोबिउल इस्लाम हाओलादार | वॉयस-ओवर आर्टिस्ट, नैरेटर और बाउल गायक",
+skip:"मुख्य सामग्री पर जाएँ",nav_aria:"मुख्य मेन्यू",
+nav_about:"परिचय",nav_demo:"वॉयस डेमो",nav_services:"सेवाएँ",nav_project:"प्रोजेक्ट",nav_contact:"संपर्क",
+tagline:"हर महान कहानी एक आवाज़ से शुरू होती है। मेरी आवाज़ से अपनी कहानी को जीवंत बनाइए।",
+intro:"बंगाली, अंग्रेज़ी और अरबी वॉयस-ओवर आर्टिस्ट, कहानी नैरेटर, बांग्ला बाउल और बिच्छेदी लोकगायक, और Blind Talent के संस्थापक।",
+badge:"शुरुआती दर: $8 / घंटा (नए क्लाइंट के लिए छूट)",
+btn_wa:"व्हाट्सऐप पर संदेश भेजें",btn_wa_aria:"रोबिउल को व्हाट्सऐप पर संदेश भेजें",btn_listen:"मेरी आवाज़ सुनें",
+demo_title:"वॉयस डेमो और काम के नमूने",md_title:"मुख्य वॉयस डेमो",md_text:"मेरी आवाज़ का एक छोटा नमूना। नीचे प्लेयर में प्ले दबाएँ।",md_aria:"एमडी रोबिउल इस्लाम हाओलादार का मुख्य वॉयस डेमो",
+story_title:"कहानी और नाटक का वॉयस-ओवर",story_text:"कहानियों और ऑडियो ड्रामा का वाचन, भाव और साफ़ गति के साथ।",
+story_feat:'चुनिंदा काम: <span lang="bn">ছায়াবৃত্ত</span> और <span lang="bn">রোদের আলো</span>।',story_note:"और कहानी के नमूने यहाँ जोड़े जाएँगे।",
+baul_title:"बाउल और बिच्छेदी लोकगायन",baul_text:"बांग्ला बाउल और बिच्छेदी लोकगीत, मेरी अपनी आवाज़ में।",baul_note:"नए गीत तैयार हो रहे हैं और जल्द यहाँ दिखेंगे।",
+custom_title:"मनचाही आवाज़ के अनुरोध",custom_text:"स्क्रिप्ट, कहानी या गीत के लिए बंगाली, अंग्रेज़ी या अरबी में आवाज़ चाहिए? बताइए क्या चाहिए, मैं एक नमूना भेजूँगा।",custom_btn:"मनचाहा डेमो माँगें",
+services_title:"सेवाएँ",s1:"बंगाली वॉयस-ओवर",s2:"अंग्रेज़ी वॉयस-ओवर",s3:"अरबी वाचन और ऑडियो",s4:"कहानी वाचन / ड्रामा नैरेशन",s5:"बांग्ला बाउल और बिच्छेदी लोकगायन",
+project_title:"प्रोजेक्ट",lom_text:"Light of Mind (मन की रोशनी) नेत्रहीन और कम दृष्टि वाले लोगों के लिए बना मुफ़्त बंगाली ऑडियो गेम और सहायक ऐप है। इसे पूरी तरह सुनकर और स्क्रीन रीडर से इस्तेमाल किया जा सकता है।",lom_btn:"Light of Mind वेबसाइट देखें",
+contact_title:"संपर्क",contact_text:"वॉयस-ओवर, कहानी वाचन या मनचाहे गीत के लिए मुझे संदेश भेजें। मैं आमतौर पर एक दिन में जवाब देता हूँ।",
+disc_title:"संपर्क की भाषा",disc_text:"मैं व्हाट्सऐप या फ़ोन कॉल पर सीधे बंगाली में बात कर सकता हूँ। किसी भी अन्य भाषा में, जैसे अंग्रेज़ी, कृपया केवल टेक्स्ट संदेश से संपर्क करें।",
+btn_wa2:"व्हाट्सऐप पर चैट करें",btn_wa2_aria:"रोबिउल से व्हाट्सऐप पर चैट करें",btn_mail:"ईमेल भेजें",btn_mail_aria:"रोबिउल को ईमेल भेजें",
+mail_note:"ईमेल बटन दबाने पर आपका ईमेल ऐप तैयार संदेश के साथ खुलेगा। पता इस पेज पर छिपा रखा गया है।",
+mail_subject:"वॉयस काम के बारे में पूछताछ",done:"भाषा हिन्दी कर दी गई"
+},
+es:{
+title:"MD Robiul Islam Hawlader | Locutor, narrador y cantante Baul",
+skip:"Saltar al contenido principal",nav_aria:"Navegación principal",
+nav_about:"Acerca de",nav_demo:"Demo de voz",nav_services:"Servicios",nav_project:"Proyecto",nav_contact:"Contacto",
+tagline:"Toda gran historia empieza con una voz. Deja que la mía dé vida a la tuya.",
+intro:"Locutor en bengalí, inglés y árabe, narrador de historias, cantante folclórico bengalí de Baul y Bicchedi, y fundador de Blind Talent.",
+badge:"Tarifa inicial: $8 / hora (descuento para clientes nuevos)",
+btn_wa:"Escríbeme por WhatsApp",btn_wa_aria:"Escribir a Robiul por WhatsApp",btn_listen:"Escucha mi voz",
+demo_title:"Demo de voz y muestras de trabajo",md_title:"Demo de voz principal",md_text:"Una breve muestra de mi voz. Pulsa reproducir en el reproductor de abajo.",md_aria:"Demo de voz principal de MD Robiul Islam Hawlader",
+story_title:"Locución de historias y dramas",story_text:"Narración de historias y dramas sonoros, con emoción y un ritmo claro.",
+story_feat:'Destacados: <span lang="bn">ছায়াবৃত্ত</span> y <span lang="bn">রোদের আলো</span>.',story_note:"Aquí se añadirán más muestras de historias.",
+baul_title:"Canto folclórico Baul y Bicchedi",baul_text:"Canciones folclóricas bengalíes Baul y Bicchedi, cantadas con mi propia voz.",baul_note:"Se están preparando nuevas pistas que aparecerán aquí.",
+custom_title:"Pedidos de voz personalizados",custom_text:"¿Necesitas una voz para un guion, una historia o una canción en bengalí, inglés o árabe? Cuéntame qué necesitas y te enviaré una muestra.",custom_btn:"Pedir una demo personalizada",
+services_title:"Servicios",s1:"Locución en bengalí",s2:"Locución en inglés",s3:"Narración y audio en árabe",s4:"Narración de historias / dramas",s5:"Canto folclórico bengalí Baul y Bicchedi",
+project_title:"Proyecto",lom_text:"Light of Mind (Luz de la Mente) es un juego de audio y aplicación de apoyo gratuitos en bengalí, hechos para personas ciegas y con baja visión. Se puede usar por completo escuchando y con un lector de pantalla.",lom_btn:"Visitar el sitio de Light of Mind",
+contact_title:"Contacto",contact_text:"Para locución, narración de historias o una canción personalizada, envíame un mensaje. Suelo responder en un día.",
+disc_title:"Idioma de contacto",disc_text:"Puedo hablar directamente en bengalí por WhatsApp o por llamada telefónica. En cualquier otro idioma, como el inglés, por favor contáctame solo por mensaje de texto.",
+btn_wa2:"Chatear por WhatsApp",btn_wa2_aria:"Chatear con Robiul por WhatsApp",btn_mail:"Enviar un correo",btn_mail_aria:"Enviar un correo a Robiul",
+mail_note:"El botón de correo abre tu aplicación de correo con un mensaje listo. La dirección se mantiene privada en esta página.",
+mail_subject:"Consulta sobre trabajo de voz",done:"Idioma cambiado a español"
+}
+};
+var RTL={ar:1};
+var sel=document.getElementById('lang');
+function get(l,k){return (T[l]&&T[l][k]!==undefined)?T[l][k]:T.en[k];}
+function apply(l,announce){
+if(!T[l])l='en';
+var h=document.documentElement;
+h.setAttribute('lang',l);h.setAttribute('dir',RTL[l]?'rtl':'ltr');
+document.title=get(l,'title');
+var a,i,els=document.querySelectorAll('[data-i18n]');
+for(i=0;i<els.length;i++){els[i].innerHTML=get(l,els[i].getAttribute('data-i18n'));}
+els=document.querySelectorAll('[data-i18n-aria]');
+for(i=0;i<els.length;i++){els[i].setAttribute('aria-label',get(l,els[i].getAttribute('data-i18n-aria')));}
+sel.value=l;
+if(announce){document.getElementById('langstatus').textContent=get(l,'done');}
+}
+var saved=null;
+try{saved=localStorage.getItem('rih_lang');}catch(e){}
+apply(saved||'en',false);
+sel.addEventListener('change',function(){
+var l=sel.value;
+try{localStorage.setItem('rih_lang',l);}catch(e){}
+apply(l,true);
+});
+document.getElementById('mailbtn').addEventListener('click',function(){
+var p=['mdrobiulislamhawlader0','gmail','com'];
+var l=document.documentElement.getAttribute('lang')||'en';
+window.location.href='mailto:'+p[0]+'@'+p[1]+'.'+p[2]+'?subject='+encodeURIComponent(get(l,'mail_subject'));
+});
+})();
+</script>
 </body>
 </html>
